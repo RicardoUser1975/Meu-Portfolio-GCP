@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Gorjeta</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .calculadora { background: white; padding: 30px; border-radius: 15px; box-shadow: 0px 10px 20px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        h2 { color: #333; }
+        input, select { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #218838; }
+        #resultado { margin-top: 20px; font-size: 18px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <h2>💸 Calculadora de Gorjeta</h2>
+        
+        <label>Valor da Conta (R$):</label>
+        <input type="number" id="valorConta" placeholder="Ex: 100.00">
+
+        <label>Qualidade do Serviço:</label>
+        <select id="qualidadeServico">
+            <option value="0.30">Excelente (30%)</option>
+            <option value="0.20">Muito Bom (20%)</option>
+            <option value="0.10">Bom (10%)</option>
+            <option value="0.05">Ruim (5%)</option>
+            <option value="0">Péssimo (0%)</option>
+        </select>
+
+        <button onclick="calcular()">Calcular</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcular() {
+            // 1. Pegar os valores que o usuario digitou (INPUT)
+            let conta = parseFloat(document.getElementById("valorConta").value);
+            let porcentagem = parseFloat(document.getElementById("qualidadeServico").value);
+
+            // Validacao de seguranca (Se nao digitou numero)
+            if (isNaN(conta) || conta === "") {
+                alert("Por favor, digite o valor da conta!");
+                return;
+            }
+
+            // 2. A Matematica (PROCESSAMENTO)
+            let valorGorjeta = conta * porcentagem;
+            let total = conta + valorGorjeta;
+
+            // 3. Mostrar na tela (OUTPUT - DOM)
+            let areaResultado = document.getElementById("resultado");
+            
+            // Formatando para dinheiro (R$)
+            areaResultado.innerHTML = 
+                "<hr>" +
+                "Gorjeta: R$ " + valorGorjeta.toFixed(2) + "<br>" +
+                "Total a Pagar: <span style='color:green'>R$ " + total.toFixed(2) + "</span>";
+        }
+    </script>
+</body>
+</html>

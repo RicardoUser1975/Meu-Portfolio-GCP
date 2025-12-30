@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor de Dolar Real-Time</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #282c34; color: white; }
+        .card { background: #444; padding: 20px; border-radius: 10px; display: inline-block; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        h1 { margin: 0; font-size: 50px; color: #61dafb; }
+        p { font-size: 20px; color: #ccc; }
+        button { margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer; background: #61dafb; border: none; border-radius: 5px; }
+        button:hover { background: #21a1f1; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <p>💵 1 Dólar vale hoje:</p>
+        <h1 id="preco">Carregando...</h1>
+        <p id="hora">Atualizando...</p>
+        <button onclick="buscarDolar()">🔄 Atualizar Agora</button>
+    </div>
+
+    <script>
+        // Esta é a funcao ASSINCRONA (Async)
+        // Significa: "O navegador nao vai travar enquanto espera a resposta da internet"
+        async function buscarDolar() {
+            let telaPreco = document.getElementById("preco");
+            let telaHora = document.getElementById("hora");
+
+            telaPreco.innerText = "Buscando...";
+
+            try {
+                // 1. O FETCH: A ligacao para a API (O "Garcom")
+                const resposta = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL");
+                
+                // 2. O JSON: Transformamos a resposta em dados que o JS entende
+                const dados = await resposta.json();
+
+                // 3. Pegamos exatamente o campo "bid" (valor de compra)
+                let valor = dados.USDBRL.bid;
+                
+                // Arredonda para 2 casas
+                let valorFormatado = parseFloat(valor).toFixed(2);
+
+                // 4. Mostramos na tela
+                telaPreco.innerText = "R$ " + valorFormatado;
+                
+                // Mostra a hora atual
+                let agora = new Date();
+                telaHora.innerText = "Atualizado às: " + agora.toLocaleTimeString();
+
+            } catch (erro) {
+                telaPreco.innerText = "Erro!";
+                console.error(erro);
+            }
+        }
+
+        // Chama a funcao assim que a pagina carrega
+        buscarDolar();
+    </script>
+</body>
+</html>

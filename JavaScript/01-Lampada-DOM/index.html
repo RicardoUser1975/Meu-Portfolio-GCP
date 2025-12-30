@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { 
+            background-color: #333; /* Começa escuro (Apagado) */
+            color: white; 
+            text-align: center; 
+            font-family: sans-serif;
+            transition: all 0.5s; /* Efeito suave */
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">A LUZ ESTA APAGADA 🌑</h1>
+    
+    <button onclick="interromperEnergia()">💡 Clicar no Interruptor</button>
+
+    <script>
+        // Variavel de estado (saber se ta ligado ou desligado)
+        let estaLigado = false;
+
+        function interromperEnergia() {
+            // 1. Pegar os elementos da tela pelo ID
+            let titulo = document.getElementById("titulo");
+            let corpo = document.body;
+
+            // 2. Decidir o que fazer (If/Else)
+            if (estaLigado === false) {
+                // LIGAR
+                corpo.style.backgroundColor = "yellow";
+                corpo.style.color = "black";
+                titulo.innerText = "A LUZ ESTA ACESA ☀️";
+                estaLigado = true;
+            } else {
+                // DESLIGAR
+                corpo.style.backgroundColor = "#333";
+                corpo.style.color = "white";
+                titulo.innerText = "A LUZ ESTA APAGADA 🌑";
+                estaLigado = false;
+            }
+        }
+    </script>
+</body>
+</html>
